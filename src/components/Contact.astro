@@ -1,0 +1,255 @@
+---
+import { Image } from 'astro:assets';
+// Street map around 1RG (2567 Dundas St W), captured from the OldTO map
+// (temporary 1RG look, which draws the pin and keeps labels clear of it) at
+// 440x420, zoom 14.2, centred at 43.6606/-79.45623 so both Dupont and Bloor
+// are in frame. .space-map keeps the image's aspect ratio so nothing is cropped.
+import mapImage from '../assets/1rg-space-map.png';
+
+const mapLink = 'https://maps.app.goo.gl/pFCWo4MPhshEdM9N6';
+---
+
+<section class="section contact-section" id="contact">
+    <div class="section-container">
+        <h2 class="section-title">Contact Us</h2>
+
+        <div class="contact-grid">
+            <div class="contact-card contact-reach">
+                <p class="contact-label">Email</p>
+                <a href="mailto:team@1rg.coop" class="contact-email">
+                    <span>team@1rg.coop</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+
+                <p class="contact-label">Elsewhere</p>
+                <a href="https://www.linkedin.com/company/1rg-labs/" class="contact-link contact-social" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                    <span>LinkedIn →</span>
+                </a>
+            </div>
+
+            <div class="contact-card contact-space">
+                <div class="space-copy">
+                    <p class="contact-label">Come by</p>
+                    <h3 class="space-title">We also run <a href="https://1rg.space/" target="_blank" rel="noopener noreferrer">1RG Space</a></h3>
+                    <p class="space-text">A community space for people who work in, or are curious about, technology.</p>
+                    <address class="space-address">
+                        2567 Dundas Street West<br />
+                        Toronto, ON M6P 1X7
+                    </address>
+                    <a href="https://1rg.space/" class="contact-link" target="_blank" rel="noopener noreferrer">Visit 1rg.space →</a>
+                </div>
+
+                <a class="space-map" href={mapLink} target="_blank" rel="noopener noreferrer" aria-label="Open 1RG in Google Maps">
+                    <Image
+                        src={mapImage}
+                        alt="Street map showing 1RG on Dundas Street West, near the West Toronto Railpath"
+                        widths={[440, 880, 1320]}
+                        sizes="(max-width: 960px) 90vw, 360px"
+                        loading="lazy"
+                    />
+                    <span class="map-pulse" aria-hidden="true"></span>
+                    <span class="map-credit">© OpenStreetMap contributors</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.contact-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) 2fr;
+    gap: 32px;
+}
+
+.contact-card {
+    padding: 32px;
+    background: linear-gradient(135deg, rgba(117, 71, 219, 0.05) 0%, rgba(117, 71, 219, 0.02) 100%);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+        0 8px 32px rgba(0, 0, 0, 0.1);
+    clip-path: polygon(0 30px, 30px 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+}
+
+.contact-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.contact-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(20px, 2.2vw, 26px);
+    color: var(--text-primary);
+    text-decoration: none;
+    margin-bottom: 40px;
+    transition: color 0.3s ease;
+}
+
+.contact-email .arrow {
+    transition: transform 0.3s ease;
+}
+
+.contact-email:hover {
+    color: var(--secondary);
+}
+
+.contact-email:hover .arrow {
+    transform: translateX(4px);
+}
+
+.contact-link {
+    font-size: 16px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--secondary);
+}
+
+.contact-social {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+}
+
+.contact-space {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: stretch;
+}
+
+.space-title {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.space-title a {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+.space-title a:hover {
+    text-decoration: underline;
+}
+
+.space-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.space-address {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.space-map {
+    position: relative;
+    display: block;
+    align-self: start;
+    aspect-ratio: 440 / 420;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid rgba(117, 71, 219, 0.25);
+    background: var(--bg-darker);
+}
+
+.space-map img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.95);
+    transition: filter 0.3s ease, transform 0.6s ease;
+}
+
+.space-map:hover img {
+    filter: brightness(1.1);
+    transform: scale(1.03);
+}
+
+/* Pulsing halo around the pin drawn in the map image (1RG on Dundas, at
+   51.5% / 33.26% of the image), so the small pin is easy to spot. */
+.map-pulse {
+    position: absolute;
+    left: 51.5%;
+    top: 33.26%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    border: 2px solid var(--secondary);
+    animation: map-pulse 2.4s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes map-pulse {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-pulse {
+        animation: none;
+        transform: scale(1.6);
+        opacity: 0.6;
+    }
+}
+
+.map-credit {
+    position: absolute;
+    right: 6px;
+    bottom: 4px;
+    font-size: 10px;
+    color: var(--text-secondary);
+    background: rgba(2, 6, 23, 0.7);
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+@media (max-width: 960px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .contact-grid {
+        gap: 24px;
+    }
+
+    .contact-card {
+        padding: 24px;
+    }
+
+    .contact-space {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
